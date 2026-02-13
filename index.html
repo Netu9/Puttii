@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Cinzel', serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+}
+
+/* Screens */
+.screen{
+  position:absolute;
+  width:100%;
+  height:100vh;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+}
+
+.active{
+  display:flex;
+}
+
+/* Scene 1 */
+#scene1{
+  background:linear-gradient(135deg,#5a0000,#b8860b);
+  color:white;
+}
+
+/* Suspense screen */
+#scene2{
+  background:black;
+  color:white;
+}
+
+.fadeIn{
+  animation:fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* Buttons */
+button{
+  margin-top:35px;
+  padding:18px 40px;
+  font-size:26px;
+  border:3px solid gold;
+  background:transparent;
+  color:gold;
+  cursor:pointer;
+  transition:0.4s;
+}
+
+button:hover{
+  background:gold;
+  color:black;
+  transform:scale(1.1);
+}
+
+/* Calendar (tear style) */
+#scene3{
+  background:black;
+  color:white;
+}
+
+.calendar{
+  background:white;
+  color:black;
+  width:220px;
+  height:260px;
+  border-radius:12px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:120px;
+  font-weight:bold;
+  box-shadow:0 25px 50px rgba(0,0,0,0.7);
+  position:relative;
+  overflow:hidden;
+}
+
+.calendar::before{
+  content:"FEB";
+  position:absolute;
+  top:0;
+  width:100%;
+  background:#b8860b;
+  color:white;
+  font-size:28px;
+  padding:5px 0;
+}
+
+.tear{
+  animation:tear 0.7s ease;
+}
+
+@keyframes tear{
+  0%{transform:rotateX(0);}
+  50%{transform:rotateX(-90deg);}
+  100%{transform:rotateX(0);}
+}
+
+/* Heart Scene */
+#scene4{
+  background:black;
+  color:white;
+}
+
+.heart{
+  font-size:200px;
+  animation:beat 1s infinite;
+}
+
+@keyframes beat{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.25);}
+  100%{transform:scale(1);}
+}
+
+/* Text sizes */
+h1{font-size:70px;}
+h2{font-size:50px;}
+p{font-size:36px;}
+
+/* Final glow */
+.divine{
+  font-size:80px;
+  color:#00ccff;
+  text-shadow:0 0 25px #00ccff,0 0 50px #00ccff;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{opacity:0.7;}
+  to{opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Scene 1 -->
+<div class="screen active" id="scene1">
+  <h1>🎁 Something Royal Awaits You ✨</h1>
+  <button onclick="nextScene(2)">Click here Guddi ❤️</button>
+</div>
+
+<!-- Scene 2 Suspense -->
+<div class="screen" id="scene2">
+  <h1 class="fadeIn">The Most Awaited Day Is Almost Here...</h1>
+</div>
+
+<!-- Scene 3 Calendar -->
+<div class="screen" id="scene3">
+  <div class="calendar" id="calendar">7</div>
+</div>
+
+<!-- Scene 4 Heart -->
+<div class="screen" id="scene4">
+  <div class="heart">❤️</div>
+  <h2>I wanted to say something Putti... 💌</h2>
+  <img src="https://media.giphy.com/media/l4FGpP4lxGGgK5CBW/giphy.gif" width="250">
+  <button onclick="nextScene(5)">Tell Me 😌</button>
+</div>
+
+<!-- Scene 5 Question -->
+<div class="screen" id="scene5" style="background:black;color:white;">
+  <h2>🤔 Do you know what's special today?</h2>
+  <button onclick="answer(true)">Yes 😎</button>
+  <button onclick="answer(false)">No 🙈</button>
+</div>
+
+<!-- Scene 6 Answer -->
+<div class="screen" id="scene6" style="background:black;color:white;">
+  <h2 id="answerText"></h2>
+  <button onclick="nextScene(7)">So what..?? 😏</button>
+</div>
+
+<!-- Scene 7 Birthday -->
+<div class="screen" id="scene7" style="background:black;color:white;">
+  <h1>🎉 Wish you a very happiest birthday 🎂</h1>
+  <h1>Shree Lakshmi ❤️</h1>
+  <img src="https://media.giphy.com/media/3o6ZtaO9BZHcOjmErm/giphy.gif" width="250">
+  <p style="margin-top:30px;">I want to say something... 🤫</p>
+  <button onclick="nextScene(8)">Click 💫</button>
+</div>
+
+<!-- Scene 8 Final -->
+<div class="screen" id="scene8" style="background:black;color:white;">
+  <h1 class="divine">🕉 Om Namah Shivaya 🕉</h1>
+  <h2 style="margin-top:40px;">Let my Lord Shiva guide you in every situation 🙏</h2>
+  <h2>Happy Mahashivratri 🌙✨</h2>
+  <h2 style="margin-top:30px;">I love you dear Ammu ❤️</h2>
+</div>
+
+<script>
+
+function nextScene(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('scene'+n).classList.add('active');
+
+  if(n===2){
+    setTimeout(()=>nextScene(3),3000);
+  }
+
+  if(n===3){
+    startCalendar();
+  }
+}
+
+function startCalendar(){
+  let dates=[7,8,9,10,11,12,13,14,15];
+  let i=0;
+  let cal=document.getElementById("calendar");
+
+  let interval=setInterval(()=>{
+    cal.classList.add("tear");
+    setTimeout(()=>{
+      cal.innerText=dates[i];
+      cal.classList.remove("tear");
+      i++;
+      if(i>=dates.length){
+        clearInterval(interval);
+        setTimeout(()=>nextScene(4),1000);
+      }
+    },350);
+  },900);
+}
+
+function answer(isYes){
+  nextScene(6);
+  let text=document.getElementById('answerText');
+  if(isYes){
+    text.innerText="Exactly! 😌 Today is the happiest day because it's my sister's Birthday 🎂❤️";
+  }else{
+    text.innerText="Oh really? 😏 Then let me remind you... Today is the happiest day because it's my sister's Birthday 🎉❤️";
+  }
+}
+
+</script>
+
+</body>
+  </html>
